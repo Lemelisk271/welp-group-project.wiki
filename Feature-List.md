@@ -1,4 +1,4 @@
-# Welp
+# Welp - MVP
 
 Welp is a site were users can view and rate local businesses.
 
