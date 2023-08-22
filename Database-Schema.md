@@ -1,5 +1,3 @@
-# **Database Schema**
-
 ![Welp Database](https://github.com/Lemelisk271/welp-group-project/assets/128422759/adf3b44b-ac74-483b-8e63-a04b87df97ae)
 
 ## `users`
