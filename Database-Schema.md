@@ -124,6 +124,7 @@ Indexes: (reviewId, userId) unique
 |-------------|-----------|---------------------------------------|
 | id          | integer   | not null, primary key, auto increment |
 | comment     | text      | not null                              |
+| date        | date      | not null                              |
 | businessId  | integer   | references: businesses.id             |
 | reviewId    | integer   | references: reviews.id                |
 
