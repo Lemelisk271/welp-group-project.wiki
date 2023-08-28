@@ -1,17 +1,17 @@
-![Welp Database](https://github.com/Lemelisk271/welp-group-project/assets/128422759/4f05fcfd-62cb-4fc0-bfe5-8138d48a03ff)
+![welp_database](https://github.com/Lemelisk271/welp-group-project/assets/128422759/08197bb9-e85b-4560-8404-d0f4fe7bc313)
 
 ## `users`
 
-| column name   | data type    | details                               |
-|---------------|--------------|---------------------------------------|
-| id            | integer      | not null, primary key, auto increment |
-| first_name    | varchar(40)  | not null                              |
-| last_name     | varchar(40)  | not null                              |
-| email         | varchar(100) | not null                              |
-| password      | varchar(50)  | not null, unique                      |
-| zip_code      | integer      | not null                              |
-| birthday      | date         |                                       |
-| profile_image | varchar(255) |                                       |
+| column name     | data type    | details                               |
+|-----------------|--------------|---------------------------------------|
+| id              | integer      | not null, primary key, auto increment |
+| first_name      | varchar(40)  | not null                              |
+| last_name       | varchar(40)  | not null                              |
+| email           | varchar(100) | not null, unique                      |
+| hashed_password | varchar(50)  | not null                              |
+| zip_code        | integer      | not null                              |
+| birthday        | date         |                                       |
+| profile_image   | varchar(255) |                                       |
 
 ## `businesses`
 
@@ -35,21 +35,22 @@
 |-------------|--------------|---------------------------------------|
 | id          | integer      | not null, primary key, auto increment |
 | url         | varchar(250) | not null                              |
+| preview     | boolean      | not null, default = false             |
 | businessId  | integer      | references: businesses.id             |
-| userId      | integer      | references: users.id                  |
+| ownerId     | integer      | references: users.id                  |
 
 ## `amenities`
 
-| column name | data type   | details                               |
-|-------------|-------------|---------------------------------------|
-| id          | integer     | not null, primary key, auto increment |
-| amenity     | varchar(50) | not null                              |
+| column name | data type    | details                               |
+|-------------|--------------|---------------------------------------|
+| id          | integer      | not null, primary key, auto increment |
+| amenity     | varchar(50)  | not null                              |
+| icon_url    | varchar(255) |                                       |
 
 ## `business_amenity`
 
 | column name | data type | details                               |
 |-------------|-----------|---------------------------------------|
-| id          | integer   | not null, primary key, auto increment |
 | businessId  | integer   | references: businesses.id             |
 | amenityId   | integer   | references: amenities.id              |
 
@@ -58,12 +59,11 @@
 | column name | data type | details                               |
 |-------------|-----------|---------------------------------------|
 | id          | integer   | not null, primary key, auto increment |
-| date        | date      | not null, default: "CURRENT_DATE"     |
-| stars       | integer   | not null                              |
+| date        | datetime  | not null, default: "CURRENT_DATE"     |
+| stars       | integer   | not null, default = 1                 |
+| review      | text      | not null,                             |
 | userId      | integer   | references: users.id                  |
-| businessId | integer   | references: businesses.id             |
-
-Indexes: (userId, businessId), unique
+| businessId  | integer   | references: businesses.id             |
 
 ## `days`
 
@@ -79,7 +79,6 @@ Indexes: (userId, businessId), unique
 
 | column name | data type | details                               |
 |-------------|-----------|---------------------------------------|
-| id          | integer   | not null, primary key, auto increment |
 | businessId  | integer   | references: businesses.id             |
 | dayId       | integer   | references: days.id                   |
 
@@ -92,8 +91,6 @@ Indexes: (userId, businessId), unique
 | date        | date      | not null, default = "CURRENT_DATE"    |
 | businessId  | integer   | references: businesses.id             |
 | userId      | integer   | references: users.id                  |
-
-Indexes: (businessId, userId), unique
 
 ## `answers`
 
@@ -116,15 +113,13 @@ Indexes: (questionId, userId), unique
 | reviewId    | integer   | references: reviews.id                |
 | userId      | integer   | references: users. id                 |
 
-Indexes: (reviewId, userId) unique
-
 ## `review_comments`
 
 | column name | data type | details                               |
 |-------------|-----------|---------------------------------------|
 | id          | integer   | not null, primary key, auto increment |
-| comment     | text      | not null                              |
 | date        | date      | not null                              |
+| comment     | text      | not null                              |
 | businessId  | integer   | references: businesses.id             |
 | reviewId    | integer   | references: reviews.id                |
 
@@ -141,6 +136,5 @@ Indexes: (businessId, reviewId), unique
 
 | column name | data type | details                               |
 |-------------|-----------|---------------------------------------|
-| id          | integer   | not null, primary key, auto increment |
 | businessId  | integer   | references: businesses.id             |
 | categoryId  | integer   | references: categories.id             |
